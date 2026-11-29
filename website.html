@@ -9,7 +9,8 @@
 <meta property="og:title" content="MONARCH" />
 <meta property="og:description" content="Autonomous agents & deterministic systems. Long live the Ñ." />
 <meta property="og:image" content="cambc-2026.webp" />
-<link rel="icon" type="image/png" href="logo.png" />
+<!-- Gold-on-Obsidian Browser Tab Icon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 105'%3E%3Crect width='100' height='105' rx='18' fill='%23040406'/%3E%3Cpath fill='%23d99a1e' d='M22 36 L12 18 L34 27 L50 8 L66 27 L88 18 L78 36 Q50 30 22 36 Z M50 16 L44 25 L50 31 L56 25 Z'/%3E%3Cpath fill='%23fbbf24' d='M16 42 L50 64 L84 42 L84 86 L74 96 L74 58 L50 74 L26 58 L26 96 L16 86 Z'/%3E%3Cpolygon fill='%23d99a1e' points='33,68 45,76 33,96'/%3E%3Cpolygon fill='%23d99a1e' points='67,68 55,76 67,96'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -46,14 +47,21 @@
   .orb.c{width:30vw;height:30vw;right:10vw;bottom:-10vh;background:radial-gradient(circle,#3b2a0a,transparent 65%);animation:drift 18s ease-in-out infinite alternate}
   @keyframes drift{to{transform:translate(8vw,-6vh) scale(1.15)}}
 
+  /* ---------- transparent gold vector logo ---------- */
+  .logo-svg {
+    display: block;
+    overflow: visible;
+    flex-shrink: 0;
+  }
+
   /* ---------- boot ---------- */
   #boot{position:fixed;inset:0;z-index:2000;background:var(--bg);display:grid;place-items:center;transition:opacity .7s var(--ease),visibility .7s}
   #boot.done{opacity:0;visibility:hidden}
   .boot-in{display:flex;flex-direction:column;align-items:center;gap:1.6rem}
-  .boot-mark{width:92px;aspect-ratio:283/331;position:relative}
-  .boot-mark i{position:absolute;inset:0;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat}
-  .boot-mark .ghost{background:rgba(255,255,255,.1)}
-  .boot-mark .fill{background:linear-gradient(180deg,var(--gold-3),var(--gold-2) 45%,var(--gold));clip-path:inset(100% 0 0 0);animation:fillUp 1.05s var(--ease) .15s forwards}
+  .boot-mark{width:104px;height:108px;position:relative;display:grid;place-items:center}
+  .boot-mark svg{position:absolute;inset:0;width:100%;height:100%}
+  .boot-mark .ghost{opacity:.14}
+  .boot-mark .fill{clip-path:inset(100% 0 0 0);animation:fillUp 1.05s var(--ease) .15s forwards}
   @keyframes fillUp{to{clip-path:inset(0 0 0 0)}}
   .boot-log{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--muted)}
   .boot-log b{color:var(--green);font-weight:500}
@@ -63,12 +71,9 @@
 
   /* ---------- header ---------- */
   header{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;
-    padding:.9rem var(--pad);background:rgba(4,4,6,.55);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--line)}
+    padding:.9rem var(--pad);background:rgba(4,4,6,.68);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--line)}
   .progress{position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2));transform:scaleX(0);transform-origin:left}
-  .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-family:var(--display);font-weight:600;letter-spacing:.2em;font-size:1rem}
-  .mark{display:inline-block;aspect-ratio:283/331;background:linear-gradient(160deg,var(--gold-3),var(--gold-2) 40%,var(--gold));
-    -webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat}
-  .brand .mark{width:22px}
+  .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;font-family:var(--display);font-weight:600;letter-spacing:.2em;font-size:1rem}
   nav.desk{display:flex;align-items:center;gap:2.2rem}
   nav.desk a{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--muted);text-decoration:none;position:relative;transition:color .25s}
   nav.desk a:not(.btn)::after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--gold-2);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
@@ -105,9 +110,7 @@
   #gl{position:absolute;inset:0;z-index:-2;width:100%;height:100%;display:block}
   .hero-vig{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 50% 45%,transparent 0%,rgba(4,4,6,.55) 60%,var(--bg) 100%),linear-gradient(180deg,rgba(4,4,6,.6),transparent 25%,transparent 70%,var(--bg))}
   .hero-in{position:relative;width:min(1000px,100%);display:flex;flex-direction:column;align-items:center;text-align:center}
-  .hero-mark{width:clamp(54px,7vw,78px);margin-bottom:1.6rem;background-size:200% 200%;animation:shine 5s linear infinite;
-    background-image:linear-gradient(120deg,var(--gold) 20%,var(--gold-3) 40%,var(--gold-2) 50%,var(--gold) 70%);filter:drop-shadow(0 0 24px rgba(251,191,36,.35))}
-  @keyframes shine{from{background-position:200% 0}to{background-position:-200% 0}}
+  .hero-mark{width:clamp(68px,8vw,92px);height:auto;margin-bottom:1.4rem;filter:drop-shadow(0 0 24px rgba(251,191,36,.35))}
   .kicker{font-family:var(--mono);font-size:clamp(.62rem,1.8vw,.74rem);letter-spacing:.28em;color:var(--gold-2);text-transform:uppercase;margin-bottom:1.6rem;display:flex;align-items:center;gap:.8rem;padding:.45rem 1rem;border-radius:999px;background:rgba(4,4,6,.6);border:1px solid rgba(251,191,36,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
   .kicker::before,.kicker::after{content:'';width:28px;height:1px;background:currentColor;opacity:.5}
   .wordmark{width:min(860px,92vw);margin-bottom:1.8rem}
@@ -216,7 +219,7 @@
   .f-role{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;color:var(--muted);transition:color .45s}
   .f-badge{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;padding:.45rem .9rem;border-radius:999px;border:1px solid var(--line-2);color:var(--muted);white-space:nowrap;transition:all .45s}
   .f-badge.gold{border-color:rgba(251,191,36,.5);color:var(--gold-2);background:rgba(251,191,36,.07)}
-  .f-crown{position:absolute;right:1.2rem;top:50%;width:46px;translate:0 -50%;opacity:0;transform:translateX(30px) rotate(-12deg);transition:all .55s var(--ease);background:#0a0804;pointer-events:none}
+  .f-crown{position:absolute;right:1.2rem;top:50%;width:44px;height:46px;translate:0 -50%;opacity:0;transform:translateX(30px) rotate(-12deg);transition:all .55s var(--ease);pointer-events:none}
   @media (hover:hover){
     .f-row:hover{color:#0a0804}
     .f-row:hover::before{transform:scaleY(1)}
@@ -309,19 +312,44 @@
 </head>
 <body>
 
+<!-- Reusable Gold Vector Emblem (Transparent Background, Works Offline & Online) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="monarchGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe3a1"/>
+      <stop offset="45%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d99a1e"/>
+    </linearGradient>
+    <g id="monarch-crest">
+      <!-- Three-Spired Diamond Crown -->
+      <path d="M22 36 L12 18 L34 27 L50 8 L66 27 L88 18 L78 36 Q50 30 22 36 Z M50 16 L44 25 L50 31 L56 25 Z" />
+      <!-- Twin-Legged Geometric M -->
+      <path d="M16 42 L50 64 L84 42 L84 86 L74 96 L74 58 L50 74 L26 58 L26 96 L16 86 Z" />
+      <polygon points="33,68 45,76 33,96" />
+      <polygon points="67,68 55,76 67,96" />
+    </g>
+  </defs>
+</svg>
+
 <div class="grain" aria-hidden="true"></div>
 <div class="orbs" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
 
 <div id="boot" aria-hidden="true">
   <div class="boot-in">
-    <div class="boot-mark"><i class="ghost"></i><i class="fill"></i></div>
+    <div class="boot-mark">
+      <svg class="ghost" viewBox="0 0 100 105" fill="#ffffff"><use href="#monarch-crest"/></svg>
+      <svg class="fill" viewBox="0 0 100 105" fill="url(#monarchGold)"><use href="#monarch-crest"/></svg>
+    </div>
     <div class="boot-bar"></div>
     <div class="boot-log">SYS.INIT // MONARCH <b>[ONLINE]</b></div>
   </div>
 </div>
 
 <header>
-  <a href="#top" class="brand" aria-label="MONARCH home"><span class="mark"></span>MONARCH</a>
+  <a href="#top" class="brand" aria-label="MONARCH home">
+    <svg class="logo-svg" width="28" height="30" viewBox="0 0 100 105" fill="url(#monarchGold)" aria-hidden="true"><use href="#monarch-crest"/></svg>
+    MONARCH
+  </a>
   <nav class="desk" aria-label="Primary">
     <a href="#systems">01 SYSTEMS</a>
     <a href="#founders">02 FOUNDERS</a>
@@ -352,7 +380,7 @@
     <div class="hero-vig"></div>
 
     <div class="hero-in" id="hero-in">
-      <span class="mark hero-mark" id="hero-mark"></span>
+      <svg class="logo-svg hero-mark" id="hero-mark" width="84" height="88" viewBox="0 0 100 105" fill="url(#monarchGold)" aria-hidden="true"><use href="#monarch-crest"/></svg>
       <div class="kicker" id="hero-kicker">Algorithmic AI &amp; Deterministic Systems</div>
       <h1 class="wordmark" aria-label="MONARCH">
         <svg viewBox="0 0 700 90" id="wm" aria-hidden="true">
@@ -462,10 +490,10 @@
       <div class="sec-note">CORE ARCHITECTS BEHIND MONARCH</div>
     </div>
     <div class="founders">
-      <div class="f-row reveal"><div class="f-num">01 //</div><div class="f-name">Thorijja</div><div class="f-role">BOT ARCHITECTURE &amp; CORE SYSTEMS</div><div class="f-badge gold">FOUNDER</div><span class="mark f-crown"></span></div>
-      <div class="f-row reveal"><div class="f-num">02 //</div><div class="f-name">Crownless</div><div class="f-role">SYSTEMS, TOOLING &amp; INFRASTRUCTURE</div><div class="f-badge">CO-FOUNDER</div><span class="mark f-crown"></span></div>
-      <div class="f-row reveal"><div class="f-num">03 //</div><div class="f-name">Eze</div><div class="f-role">AUTONOMOUS AGENTS &amp; HEURISTICS</div><div class="f-badge">CO-FOUNDER</div><span class="mark f-crown"></span></div>
-      <div class="f-row reveal"><div class="f-num">04 //</div><div class="f-name">wKhan</div><div class="f-role">STRATEGY, EVALUATION &amp; TESTING</div><div class="f-badge">CO-FOUNDER</div><span class="mark f-crown"></span></div>
+      <div class="f-row reveal"><div class="f-num">01 //</div><div class="f-name">Thorijja</div><div class="f-role">BOT ARCHITECTURE &amp; CORE SYSTEMS</div><div class="f-badge gold">FOUNDER</div><svg class="f-crown" width="44" height="46" viewBox="0 0 100 105" fill="#0a0804" aria-hidden="true"><use href="#monarch-crest"/></svg></div>
+      <div class="f-row reveal"><div class="f-num">02 //</div><div class="f-name">Crownless</div><div class="f-role">SYSTEMS, TOOLING &amp; INFRASTRUCTURE</div><div class="f-badge">CO-FOUNDER</div><svg class="f-crown" width="44" height="46" viewBox="0 0 100 105" fill="#0a0804" aria-hidden="true"><use href="#monarch-crest"/></svg></div>
+      <div class="f-row reveal"><div class="f-num">03 //</div><div class="f-name">Eze</div><div class="f-role">AUTONOMOUS AGENTS &amp; HEURISTICS</div><div class="f-badge">CO-FOUNDER</div><svg class="f-crown" width="44" height="46" viewBox="0 0 100 105" fill="#0a0804" aria-hidden="true"><use href="#monarch-crest"/></svg></div>
+      <div class="f-row reveal"><div class="f-num">04 //</div><div class="f-name">wKhan</div><div class="f-role">STRATEGY, EVALUATION &amp; TESTING</div><div class="f-badge">CO-FOUNDER</div><svg class="f-crown" width="44" height="46" viewBox="0 0 100 105" fill="#0a0804" aria-hidden="true"><use href="#monarch-crest"/></svg></div>
     </div>
   </section>
 
@@ -510,7 +538,7 @@
 </main>
 
 <footer>
-  <a href="#top" class="brand"><span class="mark"></span>MONARCH</a>
+  <a href="#top" class="brand"><svg class="logo-svg" width="24" height="26" viewBox="0 0 100 105" fill="url(#monarchGold)" aria-hidden="true"><use href="#monarch-crest"/></svg>MONARCH</a>
   <div>LONG LIVE THE Ñ — © 2026</div>
   <a class="lnk" href="https://discord.gg/qym8vejMcE" target="_blank" rel="noopener noreferrer">DISCORD.GG/QYM8VEJMCE ↗</a>
 </footer>
@@ -546,7 +574,6 @@
   const copy = async (text, msg) => {
     try { await navigator.clipboard.writeText(text); toast(msg); }
     catch {
-      // fallback for browsers/contexts without the async clipboard API
       const ta = Object.assign(document.createElement('textarea'), { value: text });
       ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select();
       const ok = document.execCommand('copy'); ta.remove();
@@ -560,7 +587,7 @@
     copy(url, 'Link to section copied');
   }));
 
-  /* lite mode: turns off WebGL, grain and glow orbs; remembered per browser */
+  /* lite mode */
   const root = document.documentElement;
   const syncLite = () => $$('.lite-btn').forEach(b => b.setAttribute('aria-pressed', root.classList.contains('lite')));
   $$('.lite-btn').forEach(b => b.addEventListener('click', () => {
@@ -575,7 +602,7 @@
   addEventListener('scroll', () => top.classList.toggle('show', scrollY > innerHeight * 1.2), { passive: true });
   top.addEventListener('click', () => scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }));
 
-  /* wordmark flicker (kept from the original) */
+  /* wordmark flicker */
   const segs = $$('.seg');
   if (!RM) setInterval(() => {
     for (let i = 0, n = 3 + (Math.random() * 3 | 0); i < n; i++) {
@@ -584,14 +611,14 @@
     }
   }, 1600);
 
-  /* spotlight borders: cursor position per tile (no custom cursor) */
+  /* spotlight borders */
   $$('.tile').forEach(t => t.addEventListener('pointermove', e => {
     const r = t.getBoundingClientRect();
     t.style.setProperty('--mx', (e.clientX - r.left) + 'px');
     t.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }));
 
-  /* DANTE terminal micro-demo: loops through what the bot is described as doing */
+  /* DANTE terminal micro-demo */
   const lines = ['dispatching match runs', 'tracking tournament telemetry', 'coordinating workflows', 'wreaking havoc (occasionally)'];
   const term = $('#term');
   let li = 0, ci = 0, done = [];
@@ -638,7 +665,7 @@
   G.set('.reveal', { opacity: 0 });
   ScrollTrigger.refresh();
 
-  /* hero intro: runs once boot is gone */
+  /* hero intro */
   const wmLines = segs.map(s => { const L = s.getTotalLength(); s.style.strokeDasharray = L; s.style.strokeDashoffset = L; return s; });
   G.set(['#hero-mark', '#hero-kicker', '#hero-sub', '#hero-actions > *'], { opacity: 0, y: 24 });
   function intro() {
@@ -657,9 +684,9 @@
   /* progress bar */
   G.to('#progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .2 } });
 
-  /* marquees that react to scroll speed */
+  /* marquees */
   const rows = $$('.row').map(r => {
-    r.innerHTML += r.innerHTML; // duplicate for a seamless loop
+    r.innerHTML += r.innerHTML;
     const dir = +r.dataset.dir;
     const tw = G.fromTo(r, { xPercent: dir < 0 ? 0 : -50 }, { xPercent: dir < 0 ? -50 : 0, duration: r.classList.contains('big') ? 40 : 30, ease: 'none', repeat: -1 });
     return tw;
@@ -675,7 +702,7 @@
     G.to(o, { v: end, duration: 2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' }, onUpdate: () => el.textContent = pre + Math.round(o.v) });
   });
 
-  /* thesis: words light up gold → white as you scroll */
+  /* thesis */
   G.to('.thesis-line .wd', { color: '#f4f1ea', stagger: .1, ease: 'none', scrollTrigger: { trigger: '#thesis-line', start: 'top 80%', end: 'bottom 45%', scrub: true } });
   G.fromTo('.thesis-line .wd:last-child', { color: 'rgba(244,241,234,.12)' }, { color: '#fbbf24', ease: 'none', immediateRender: false, scrollTrigger: { trigger: '#thesis-line', start: 'bottom 50%', end: 'bottom 40%', scrub: true } });
 
@@ -706,7 +733,6 @@
 
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 <script type="module">
-/* Hero 3D: faceted gold crown-jewel, rotating cage, and gold dust drifting through the forest light */
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
@@ -736,7 +762,6 @@ rig.add(gem, cage, ring);
 rig.position.z = -3;
 scene.add(rig);
 
-// shader layer: drifting gold light shafts, echoing the forest photo; leans toward the mouse
 const rays = new THREE.Mesh(new THREE.PlaneGeometry(44, 26), new THREE.ShaderMaterial({
   transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
   uniforms: { t: { value: 0 }, m: { value: new THREE.Vector2() } },
@@ -761,7 +786,6 @@ scene.add(rays);
 const key = new THREE.PointLight(0xffd27a, 40, 20); key.position.set(3, 3, 4); scene.add(key);
 const rim = new THREE.PointLight(0xffffff, 25, 20); rim.position.set(-4, -2, 2); scene.add(rim);
 
-// gold dust
 const N = small ? 700 : 1600, pos = new Float32Array(N * 3), spd = new Float32Array(N);
 for (let i = 0; i < N; i++) { pos[i*3] = (Math.random() - .5) * 22; pos[i*3+1] = (Math.random() - .5) * 14; pos[i*3+2] = (Math.random() - .5) * 10 - 2; spd[i] = .2 + Math.random() * .8; }
 const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
